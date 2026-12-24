@@ -1,1 +1,1 @@
-Aplikacja Stacji Pogodowej dla PocketBook Touch Lux 3 Gold
+Aplikacja Stacji Pogodowej dla PocketBook 626 Touch Lux 3 Gold
