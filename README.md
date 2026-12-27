@@ -3,7 +3,7 @@
 
 Aplikacja zamienia czytnik e-papieru PocketBook w stacjonarny panel pogodowy: duży zegar, aktualna pogoda, wykres trendu ciśnienia i prognoza na 24 godziny lub 5 dni. Dane pochodzą z [OpenWeatherMap](https://openweathermap.org/) (darmowy plan wystarcza). Ekran jest czarno-biały, czytelny w świetle dziennym i prawie nie pobiera prądu, gdy nic się na nim nie zmienia.
 
-![Stacja pogodowa PocketBook 626](IMG_20261224_190117.jpg)
+![Stacja pogodowa PocketBook 626](IMG_20261227_115326.jpg)
 
 ![Stacja pogodowa PocketBook 626](IMG_20261224_120315.jpg)
 
