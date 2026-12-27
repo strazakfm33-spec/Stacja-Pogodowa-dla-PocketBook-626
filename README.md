@@ -15,10 +15,11 @@ Aplikacja zamienia czytnik e-papieru PocketBook w stacjonarny panel pogodowy: du
 - duży zegar z datą po polsku (według czasu ustawionego w czytniku),
 - aktualna temperatura, maksimum i minimum z najbliższych 24 godzin oraz opis pogody,
 - ikony pogody (słońce, księżyc, zachmurzenie, deszcz, burza, śnieg, mgła) w wersji dzień/noc,
-- wilgotność, wiatr i ciśnienie z informacją o zmianie w ciągu ostatnich 3 godzin,
+- wilgotność, wiatr i ciśnienie z informacją o zmianie w ciągu ostatnich 3 godzin (np. „+3 / 3 h” = wzrost o 3 hPa w ciągu 3 godzin, strzałka pokazuje kierunek),
 - **wykres ciśnienia z 24 godzin** (zbierany przez czytnik – patrz uwagi niżej),
 - **prognoza na 24 godziny** (wykres temperatury, ikony, słupki opadów) oraz **prognoza na 5 dni**, przełączane przyciskami „24 h” / „5 dni”,
-- odświeżanie zegara co minutę, aktualnej pogody co minutę, prognozy co 15 minut,
+- odświeżanie zegara co minutę, aktualnej pogody co 10 minut (tak często aktualizuje dane OpenWeatherMap), prognozy co 30 minut,
+- ikona baterii z błyskawicą podczas ładowania,
 - ustawienia (miejscowość i klucz API) wpisywane na ekranie czytnika z klawiatury ekranowej, bez edytowania plików na komputerze.
 
 ## Wymagania
@@ -76,7 +77,7 @@ Plik `pogoda.cfg` ma prosty format `klucz=wartość`. Poza `apikey` i `miasto` m
 
 | Opcja | Znaczenie |
 |---|---|
-| `odswiez=N` | co ile minut pobierać aktualną pogodę (domyślnie 1) |
+| `odswiez_min=N` | co ile minut pobierać aktualną pogodę (domyślnie 10; OpenWeatherMap aktualizuje dane co 10 minut, więc rzadziej nie ma sensu pytać częściej) |
 | `obrot=1` lub `2` | kierunek obrotu ekranu poziomego |
 | `przesun_x`, `przesun_y` | korekta przesunięcia obrazu w pikselach (z zawijaniem), jeśli na danym modelu obraz jest przesunięty |
 | `diag=1` | ramka na brzegach ekranu i linia z parametrami – pomocne przy zgłaszaniu problemów |
@@ -86,9 +87,9 @@ Na części czytników folder `system` nie jest widoczny po podłączeniu USB. D
 ## Uwagi
 
 - **Wykres ciśnienia** budowany jest z własnych pomiarów czytnika (co ok. 10 minut), bo darmowe API nie udostępnia historii. Pierwsza linia pojawi się po ok. 30 minutach, a pełne 24 godziny po dobie.
-- **Bateria:** aplikacja odświeża dane co minutę i na czas działania wyłącza automatyczne usypianie czytnika, więc zużywa baterię szybciej niż zwykłe czytanie. Do pracy ciągłej najlepiej zostawić czytnik na ładowarce. Po wyjściu z aplikacji usypianie wraca do normy.
+- **Bateria:** zegar odświeża się co minutę, a na czas działania aplikacja wyłącza automatyczne usypianie czytnika, więc zużycie jest większe niż przy zwykłym czytaniu. Dane z internetu są pobierane rzadko (co 10 minut), a Wi-Fi pozostaje włączone, dzięki czemu połączenie nie jest wznawiane przy każdym pobraniu (oszczędność z wyłączania sieci między pobraniami jest niewielka). Do pracy ciągłej najlepiej zostawić czytnik na ładowarce (ikona baterii pokazuje wtedy błyskawicę). Po wyjściu z aplikacji usypianie wraca do normy.
 - Dane są pobierane przez HTTP, a gdy to się nie uda, przez HTTPS (starsze oprogramowanie czytników może mieć problemy z nowoczesnym TLS).
-- Darmowy plan OpenWeatherMap ma limit zapytań. Odświeżanie co minutę mieści się w nim z zapasem.
+- Darmowy plan OpenWeatherMap ma limit zapytań. Odświeżanie co 10 minut mieści się w nim z ogromnym zapasem.
 
 ## Rozwiązywanie problemów
 
@@ -96,7 +97,7 @@ Na części czytników folder `system` nie jest widoczny po podłączeniu USB. D
 |---|---|
 | „Błędny lub jeszcze nieaktywny klucz API” | poczekaj 1–2 godziny po utworzeniu klucza, sprawdź jego poprawność w ustawieniach (zębatka lub przycisk „Ustawienia”) |
 | „Nie znaleziono miejscowości” | wpisz nazwę z kodem kraju, np. `Gdansk,PL` (bez polskich znaków też zadziała) |
-| „Brak połączenia Wi-Fi” / „Nie udało się pobrać danych” | sprawdź Wi-Fi czytnika; aplikacja ponawia próbę co minutę |
+| „Brak połączenia Wi-Fi” / „Nie udało się pobrać danych” | sprawdź, czy czytnik ma zapisaną sieć Wi-Fi w zasięgu; aplikacja ponawia próbę po kilku minutach lub po dotknięciu ekranu |
 | Brak wykresu ciśnienia | to normalne przez pierwsze ok. 30 minut po instalacji |
 | Obraz przesunięty lub do góry nogami | klawisze lewo/prawo obracają ekran; przesunięcie można skorygować opcjami `przesun_x` / `przesun_y` |
 
@@ -141,4 +142,6 @@ zip -r -P '>nD4Ar0CNc(#Gl/87A8q' ../StacjaPogodowa.pbi _scriptInstall sinstall
 ## Zastrzeżenia
 
 Projekt jest niezależny i nie jest powiązany z firmami PocketBook (Obreey) ani OpenWeatherMap. Korzystanie z danych pogodowych podlega [warunkom OpenWeatherMap](https://openweathermap.org/terms). Aplikacja jest udostępniana bez żadnej gwarancji; instalujesz ją na własną odpowiedzialność.
+
+
 
